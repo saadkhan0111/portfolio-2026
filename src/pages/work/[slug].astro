@@ -1,0 +1,203 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Nav from "../../components/Nav.astro";
+import Footer from "../../components/Footer.astro";
+import Mascot from "../../components/Mascot.astro";
+import Icon from "../../components/Icon.astro";
+import ShotFrame from "../../components/ShotFrame.astro";
+import { shotsFor } from "../../data/shots";
+import { projects, profile } from "../../data/site";
+import { caseStudies } from "../../data/case-studies";
+
+export function getStaticPaths() {
+  return projects.map((p, i) => ({
+    params: { slug: p.slug },
+    props: { project: p, next: projects[(i + 1) % projects.length], index: i },
+  }));
+}
+
+const { project: p, next, index } = Astro.props;
+const cs = caseStudies[p.slug];
+const m = (o: object) => JSON.stringify(o);
+const shots = shotsFor(p.slug, p.title);
+const [cover, ...gallery] = shots;
+const num = String(index + 1).padStart(2, "0");
+---
+<Layout title={`${p.title} — Case study · ${profile.name}`} description={p.summary}>
+  <Nav />
+  <main>
+    <!-- Header -->
+    <section id="top" data-mascot={m({ x: 0.9, y: 0.7, mood: "excited", say: "Ooh, a deep dive! Let's go 🔍" })} class="mx-auto max-w-6xl px-5 pb-16 pt-32 md:pt-40">
+      <a href="/#work" class="inline-flex items-center gap-2 text-sm font-semibold text-fog transition hover:text-lime">
+        <Icon name="arrow" size={16} class="rotate-180" /> All work
+      </a>
+      <div class="mt-8 max-w-3xl" data-hero>
+        <p class="eyebrow"><span class="h-1.5 w-6 rounded-full bg-lime"></span>Case study {num} · {p.category}</p>
+        <h1 class="mt-5 text-[clamp(2.4rem,5.5vw,4.4rem)] font-extrabold leading-[1.02]">{p.title}</h1>
+        <p class="mt-6 text-lg leading-relaxed text-fog md:text-xl">{p.summary}</p>
+        {p.link && (
+          <a href={p.link.url} target="_blank" rel="noopener" class="btn btn-ghost mt-8 !py-3 text-sm">
+            Visit {p.link.label} <Icon name="arrowUpRight" size={16} />
+          </a>
+        )}
+      </div>
+
+      <dl class="mt-10 grid gap-4 sm:grid-cols-3" data-reveal>
+        {[["Role", cs.role], ["Timeline", cs.timeline], ["Industry", cs.industry]].map(([k, v]) => (
+          <div class="clay-sm px-5 py-4">
+            <dt class="text-xs font-bold uppercase tracking-[0.14em] text-fog">{k}</dt>
+            <dd class="mt-1.5 font-semibold">{v}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <!-- Screens + metrics -->
+    <section class="mx-auto max-w-6xl px-5">
+      {cover && (
+        <div class="clay !rounded-[2.5rem] p-4 md:p-8" data-reveal>
+          <div class="mx-auto max-w-4xl">
+            <ShotFrame shot={cover} url={p.link?.label} widths={[800, 1280, 1920]} sizes="(min-width: 1024px) 896px, 92vw" eager zoom />
+          </div>
+          <p class="mt-4 text-center text-xs text-fog">Real product screens — personal and customer details blurred. Click any screen to enlarge.</p>
+        </div>
+      )}
+      <div class="mt-6 grid gap-4 sm:grid-cols-3">
+        {p.metrics.map((x) => (
+          <div class="clay px-6 py-6 text-center" data-reveal>
+            <p class="font-display text-3xl font-extrabold text-lime md:text-4xl">{x.value}</p>
+            <p class="mt-2 text-sm text-fog">{x.label}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    {gallery.length > 0 && (
+      <section class="mx-auto max-w-6xl px-5 pt-20">
+        <div data-reveal>
+          <p class="eyebrow"><span class="h-1.5 w-6 rounded-full bg-lime"></span>Screens</p>
+          <h2 class="section-title mt-4">Inside the product</h2>
+        </div>
+        <div class="mt-10 grid items-start gap-6 sm:grid-cols-2">
+          {gallery.map((g) => (
+            <figure class:list={["min-w-0", g.portrait && "sm:row-span-2"]} data-reveal>
+              <ShotFrame shot={g} zoom widths={[640, 1080]} sizes="(min-width: 640px) 540px, 92vw" />
+              <figcaption class="mt-3 text-center text-xs font-semibold capitalize text-fog">{g.name}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- Challenge -->
+    <section data-mascot={m({ x: 0.08, y: 0.45, mood: "think", say: "Every good build starts with a real problem 🤔" })} class="mx-auto grid max-w-6xl gap-8 px-5 py-28 lg:grid-cols-[1.3fr_1fr]">
+      <div data-reveal>
+        <p class="eyebrow"><span class="h-1.5 w-6 rounded-full bg-lime"></span>The challenge</p>
+        <h2 class="section-title mt-4">What wasn't working</h2>
+        <p class="mt-6 text-lg leading-relaxed text-fog">{cs.challenge}</p>
+      </div>
+      <div class="clay p-7" data-reveal>
+        <h3 class="flex items-center gap-2 text-lg font-bold"><Icon name="sparkle" class="text-lime" /> Goals</h3>
+        <ul class="mt-5 space-y-4">
+          {cs.goals.map((g, i) => (
+            <li class="flex gap-3">
+              <span class:list={["grid h-7 w-7 shrink-0 place-items-center rounded-lg text-xs font-extrabold", i % 2 ? "clay-violet" : "clay-lime"]}>{i + 1}</span>
+              <span class="text-snow/90">{g}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- Architecture -->
+    <section data-mascot={m({ x: 0.92, y: 0.3, mood: "wow", say: "Here's how it all fits together 🧩" })} class="relative py-28">
+      <div class="absolute inset-0 -z-10 bg-night/60 [mask-image:linear-gradient(transparent,#000_15%,#000_85%,transparent)]"></div>
+      <div class="mx-auto max-w-6xl px-5">
+        <div data-reveal>
+          <p class="eyebrow"><span class="h-1.5 w-6 rounded-full bg-lime"></span>Architecture</p>
+          <h2 class="section-title mt-4">How it's built</h2>
+        </div>
+        <div class="mt-12 grid gap-4 md:grid-cols-4">
+          {cs.architecture.map((lane, i) => (
+            <div class="relative" data-reveal>
+              <div class="clay h-full p-5">
+                <p class:list={["text-xs font-bold uppercase tracking-[0.14em]", i % 2 ? "text-violet" : "text-lime"]}>{String(i + 1).padStart(2, "0")} · {lane.label}</p>
+                <div class="mt-4 space-y-2.5">
+                  {lane.nodes.map((n) => <div class="clay-inset px-3.5 py-3 text-sm font-semibold">{n}</div>)}
+                </div>
+              </div>
+              {i < cs.architecture.length - 1 && (
+                <span class="clay-lime absolute z-10 grid h-8 w-8 place-items-center rounded-full max-md:-bottom-6 max-md:left-1/2 max-md:-translate-x-1/2 max-md:rotate-90 md:-right-6 md:top-1/2 md:-translate-y-1/2">
+                  <Icon name="arrow" size={16} />
+                </span>
+              )}
+            </div>
+          ))}
+        </div>
+        <div class="mt-8 flex flex-wrap gap-2" data-reveal>
+          {p.stack.map((t) => <span class="clay-sm !rounded-full px-3.5 py-2 text-xs font-semibold">{t}</span>)}
+        </div>
+      </div>
+    </section>
+
+    <!-- Approach -->
+    <section data-mascot={m({ x: 0.08, y: 0.35, mood: "excited", say: "The clever bits ✨" })} class="mx-auto max-w-6xl px-5 py-28">
+      <div data-reveal>
+        <p class="eyebrow"><span class="h-1.5 w-6 rounded-full bg-lime"></span>Approach</p>
+        <h2 class="section-title mt-4">Key decisions</h2>
+      </div>
+      <div class="mt-12 grid gap-5 md:grid-cols-2">
+        {cs.approach.map((a, i) => (
+          <article class="clay p-7" data-reveal>
+            <span class="font-display text-5xl font-extrabold text-white/10">0{i + 1}</span>
+            <h3 class="mt-2 text-xl font-bold">{a.title}</h3>
+            <p class="mt-3 leading-relaxed text-fog">{a.text}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section data-mascot={m({ x: 0.92, y: 0.4, mood: "love", say: "Results that matter 💚" })} class="mx-auto max-w-6xl px-5 pb-28">
+      <div class="clay relative overflow-hidden !rounded-[2.5rem] p-7 md:p-12" data-reveal>
+        <div class="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-lime/15 blur-3xl"></div>
+        <div class="relative grid gap-10 lg:grid-cols-[1fr_1.2fr]">
+          <div>
+            <p class="eyebrow"><span class="h-1.5 w-6 rounded-full bg-lime"></span>Outcome</p>
+            <h2 class="section-title mt-4">The results</h2>
+            <blockquote class="mt-8 border-l-2 border-lime pl-5 text-lg italic leading-relaxed text-snow/85">{cs.takeaway}</blockquote>
+          </div>
+          <ul class="space-y-3">
+            {cs.results.map((r) => (
+              <li class="clay-sm flex items-center gap-4 px-5 py-4">
+                <span class="clay-lime grid h-8 w-8 shrink-0 place-items-center rounded-full"><Icon name="check" size={16} /></span>
+                <span class="font-semibold">{r}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Next -->
+    <section data-mascot={m({ x: 0.9, y: 0.3, mood: "wave", say: "Want something like this? Let's talk 👋" })} class="mx-auto grid max-w-6xl gap-5 px-5 pb-24 md:grid-cols-[1.4fr_1fr]">
+      <a href={`/work/${next.slug}`} class="clay group block p-7 transition hover:-translate-y-1 md:p-9" data-reveal>
+        <p class="text-xs font-bold uppercase tracking-[0.14em] text-fog">Next case study</p>
+        <div class="mt-3 flex items-center justify-between gap-4">
+          <h3 class="text-2xl font-extrabold md:text-3xl">{next.title}</h3>
+          <span class="clay-lime grid h-12 w-12 shrink-0 place-items-center rounded-full transition group-hover:translate-x-1"><Icon name="arrow" /></span>
+        </div>
+        <p class="mt-3 text-fog">{next.category}</p>
+      </a>
+      <div class="clay flex flex-col justify-between gap-6 p-7 md:p-9" data-reveal>
+        <div>
+          <h3 class="text-2xl font-extrabold">Have a similar project?</h3>
+          <p class="mt-2 text-fog">Let's talk through it on a free 30-minute call.</p>
+        </div>
+        <a href={profile.calendly} target="_blank" rel="noopener" class="btn clay-lime w-fit"><Icon name="calendar" size={18} /> Book a call</a>
+      </div>
+    </section>
+  </main>
+  <Footer />
+  <Mascot />
+</Layout>

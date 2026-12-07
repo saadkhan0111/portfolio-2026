@@ -1,0 +1,89 @@
+---
+import { Image } from "astro:assets";
+import Icon from "./Icon.astro";
+import photo from "../assets/saad.webp";
+import { profile } from "../data/site";
+const mascot = JSON.stringify({ x: 0.9, y: 0.78, mood: "wave", say: "Hey! I'm Blip — Saad's sidekick 👋" });
+---
+<section id="top" data-mascot={mascot} class="relative mx-auto grid max-w-6xl items-center gap-14 px-5 pb-20 pt-32 md:grid-cols-[1.15fr_1fr] md:pt-40 lg:gap-8">
+  <div data-hero>
+    <div class="clay-sm inline-flex items-center gap-2 !rounded-full px-4 py-2 text-sm font-semibold">
+      <span class="relative flex h-2.5 w-2.5">
+        <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-lime opacity-70"></span>
+        <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-lime"></span>
+      </span>
+      Open to freelance & full-time roles
+    </div>
+
+    <h1 class="mt-7 text-[clamp(2.6rem,6.6vw,5.1rem)] font-extrabold leading-[0.98]">
+      I build <span class="text-gradient whitespace-nowrap">AI&#8209;powered</span> products that actually ship.
+    </h1>
+
+    <p class="mt-6 max-w-xl text-lg leading-relaxed text-fog">
+      Hi, I'm <strong class="text-snow">{profile.name}</strong> — a senior full-stack &amp; AI engineer based in {profile.location}. {profile.intro}
+    </p>
+
+    <div class="mt-9 flex flex-wrap gap-3">
+      <a href={profile.calendly} target="_blank" rel="noopener" class="btn clay-lime">
+        <Icon name="calendar" size={18} /> Book a 30-min call
+      </a>
+      <a href="#work" class="btn btn-ghost">
+        View my work <Icon name="arrow" size={18} />
+      </a>
+    </div>
+
+    <div class="mt-9 flex items-center gap-3">
+      {[
+        { href: profile.socials.linkedin, icon: "linkedin", label: "LinkedIn" },
+        { href: profile.socials.github, icon: "github", label: "GitHub" },
+        { href: profile.socials.upwork, icon: "upwork", label: "Upwork" },
+        { href: profile.whatsapp, icon: "whatsapp", label: "WhatsApp" },
+        { href: `mailto:${profile.email}`, icon: "mail", label: "Email" },
+      ].map((s) => (
+        <a href={s.href} target="_blank" rel="noopener" aria-label={s.label}
+           class="clay-sm grid h-11 w-11 place-items-center !rounded-full text-fog transition hover:-translate-y-1 hover:text-lime">
+          <Icon name={s.icon} size={18} />
+        </a>
+      ))}
+    </div>
+  </div>
+
+  <!-- Photo -->
+  <div class="relative mx-auto w-full max-w-[440px]">
+    <div class="absolute -inset-6 rounded-[3rem] bg-[radial-gradient(closest-side,rgb(155_123_255/.35),transparent)] blur-2xl"></div>
+    <div data-hero-photo class="clay relative overflow-hidden !rounded-[2.75rem] p-3">
+      <div class="clay-inset overflow-hidden !rounded-[2.2rem]">
+        <Image src={photo} alt={`Portrait of ${profile.name}`} widths={[400, 720, 960]} sizes="(max-width: 768px) 90vw, 440px"
+               class="aspect-[4/5] w-full object-cover object-[50%_30%]" loading="eager" />
+      </div>
+      <div class="pointer-events-none absolute inset-x-3 bottom-3 h-1/3 rounded-b-[2.2rem] bg-gradient-to-t from-ink/90 to-transparent"></div>
+      <div class="absolute inset-x-7 bottom-7 flex items-end justify-between">
+        <div>
+          <p class="font-display text-xl font-bold">{profile.name}</p>
+          <p class="text-sm text-fog">Full-Stack · AI · Automation</p>
+        </div>
+        <span class="clay-violet rounded-full px-3 py-1.5 text-xs font-bold">3+ yrs</span>
+      </div>
+    </div>
+
+    <!-- Floating chips -->
+    <div data-chip data-depth="18" class="absolute -left-6 top-10 sm:-left-14">
+      <div class="clay-sm floaty flex items-center gap-2 px-3.5 py-2.5 text-sm font-semibold">
+        <span class="clay-lime grid h-7 w-7 place-items-center rounded-lg"><Icon name="bot" size={16} /></span>
+        LangGraph · MCP
+      </div>
+    </div>
+    <div data-chip data-depth="-22" class="absolute -right-4 top-1/3 sm:-right-10">
+      <div class="clay-sm floaty-slow flex items-center gap-2 px-3.5 py-2.5 text-sm font-semibold">
+        <span class="clay-violet grid h-7 w-7 place-items-center rounded-lg"><Icon name="layers" size={16} /></span>
+        React · Node · Python
+      </div>
+    </div>
+    <div data-chip data-depth="14" class="absolute -left-4 bottom-24 sm:-left-12">
+      <div class="clay-sm floaty-slow flex items-center gap-2 px-3.5 py-2.5 text-sm font-semibold">
+        <span class="flex text-[#ffc94d]">{[1,2,3,4,5].map(() => <Icon name="star" size={14} />)}</span>
+        5.0 on Upwork
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,27 @@
+---
+import { stats, companies } from "../data/site";
+const loop = [...companies, ...companies, ...companies, ...companies];
+---
+<section class="mx-auto max-w-6xl px-5">
+  <div class="clay grid grid-cols-2 gap-px overflow-hidden !rounded-[2rem] p-2 md:grid-cols-4" data-reveal>
+    {stats.map((s) => (
+      <div class="rounded-[1.5rem] px-5 py-7 text-center">
+        <p class="font-display text-4xl font-extrabold md:text-5xl">
+          <span data-count={s.value} data-decimals={s.decimals ?? 0}>{s.value}</span><span class="text-lime">{s.suffix}</span>
+        </p>
+        <p class="mt-2 text-sm text-fog">{s.label}</p>
+      </div>
+    ))}
+  </div>
+
+  <div class="mt-14 flex items-center gap-6" data-reveal>
+    <p class="shrink-0 text-xs font-bold uppercase tracking-[0.18em] text-fog">Worked with &amp; via</p>
+    <div class="relative overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
+      <div class="marquee flex w-max gap-14">
+        {loop.map((c) => (
+          <span class="font-display text-2xl font-bold text-snow/35 whitespace-nowrap">{c}</span>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

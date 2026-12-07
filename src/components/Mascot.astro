@@ -1,0 +1,148 @@
+---
+// "Blip" — the clay blob guide that follows the visitor between sections.
+// Behaviour lives in src/scripts/mascot.ts
+---
+<div id="mascot" class="mascot" data-mood="happy" aria-hidden="true">
+  <div class="mascot-bubble" id="mascot-bubble"><span id="mascot-text">Hey! I'm Blip 👋</span></div>
+  <button class="mascot-body" id="mascot-btn" tabindex="-1" aria-label="Mascot">
+    <svg viewBox="0 0 160 170" width="100%" height="100%">
+      <defs>
+        <radialGradient id="mg-body" cx="35%" cy="28%" r="80%">
+          <stop offset="0" stop-color="#f1ffb8" />
+          <stop offset=".35" stop-color="#cdf54a" />
+          <stop offset=".75" stop-color="#9fd11a" />
+          <stop offset="1" stop-color="#5f8a06" />
+        </radialGradient>
+        <radialGradient id="mg-leaf" cx="30%" cy="30%" r="90%">
+          <stop offset="0" stop-color="#e6ff94" />
+          <stop offset="1" stop-color="#6e9d08" />
+        </radialGradient>
+        <radialGradient id="mg-arm" cx="35%" cy="30%" r="80%">
+          <stop offset="0" stop-color="#e2ff86" />
+          <stop offset="1" stop-color="#7aa80c" />
+        </radialGradient>
+      </defs>
+
+      <!-- sprout -->
+      <g class="m-sprout">
+        <path d="M80 42 C80 30 80 24 82 16" stroke="#7aa80c" stroke-width="4" stroke-linecap="round" fill="none" />
+        <path d="M82 18 C70 6 56 10 56 18 C64 24 74 24 82 18Z" fill="url(#mg-leaf)" />
+        <path d="M82 18 C92 4 108 8 108 16 C100 24 90 24 82 18Z" fill="url(#mg-leaf)" />
+      </g>
+
+      <!-- arms -->
+      <g class="m-arm m-arm-l"><ellipse cx="22" cy="110" rx="12" ry="16" fill="url(#mg-arm)" /></g>
+      <g class="m-arm m-arm-r"><ellipse cx="138" cy="110" rx="12" ry="16" fill="url(#mg-arm)" /></g>
+
+      <!-- body -->
+      <path class="m-shape" d="M80 40 C122 40 146 68 146 106 C146 140 118 160 80 160 C42 160 14 140 14 106 C14 68 38 40 80 40Z" fill="url(#mg-body)" />
+      <ellipse cx="54" cy="66" rx="16" ry="9" fill="#fff" opacity=".45" transform="rotate(-25 54 66)" />
+
+      <!-- eyes: open -->
+      <g class="eyes eyes-open">
+        <ellipse cx="60" cy="96" rx="13" ry="15" fill="#fff" />
+        <ellipse cx="100" cy="96" rx="13" ry="15" fill="#fff" />
+        <g id="mascot-pupils">
+          <circle cx="60" cy="98" r="7" fill="#16161f" />
+          <circle cx="100" cy="98" r="7" fill="#16161f" />
+          <circle cx="62.5" cy="95" r="2.4" fill="#fff" />
+          <circle cx="102.5" cy="95" r="2.4" fill="#fff" />
+        </g>
+        <g class="lids">
+          <rect x="44" y="78" width="32" height="0" fill="#a9d824" class="lid" />
+          <rect x="84" y="78" width="32" height="0" fill="#a9d824" class="lid" />
+        </g>
+      </g>
+      <!-- eyes: happy ^ ^ -->
+      <g class="eyes eyes-happy" fill="none" stroke="#16161f" stroke-width="5" stroke-linecap="round">
+        <path d="M50 100 Q60 86 70 100" />
+        <path d="M90 100 Q100 86 110 100" />
+      </g>
+      <!-- eyes: hearts -->
+      <g class="eyes eyes-heart" fill="#ff4f8b">
+        <path d="M60 108 C48 99 48 88 55 88 C58 88 60 91 60 91 C60 91 62 88 65 88 C72 88 72 99 60 108Z" />
+        <path d="M100 108 C88 99 88 88 95 88 C98 88 100 91 100 91 C100 91 102 88 105 88 C112 88 112 99 100 108Z" />
+      </g>
+      <!-- eyes: thinking (looking up) -->
+      <g class="eyes eyes-think">
+        <ellipse cx="60" cy="96" rx="13" ry="15" fill="#fff" />
+        <ellipse cx="100" cy="96" rx="13" ry="15" fill="#fff" />
+        <circle cx="64" cy="89" r="7" fill="#16161f" />
+        <circle cx="104" cy="89" r="7" fill="#16161f" />
+      </g>
+
+      <!-- cheeks -->
+      <ellipse cx="42" cy="118" rx="9" ry="5" fill="#ff8fb1" opacity=".55" />
+      <ellipse cx="118" cy="118" rx="9" ry="5" fill="#ff8fb1" opacity=".55" />
+
+      <!-- mouths -->
+      <path class="mouth m-smile" d="M70 122 Q80 132 90 122" stroke="#16161f" stroke-width="4.5" stroke-linecap="round" fill="none" />
+      <path class="mouth m-grin" d="M66 119 Q80 140 94 119 Z" fill="#16161f" />
+      <ellipse class="mouth m-o" cx="80" cy="126" rx="6" ry="7" fill="#16161f" />
+      <path class="mouth m-flat" d="M72 125 Q80 123 88 126" stroke="#16161f" stroke-width="4.5" stroke-linecap="round" fill="none" />
+    </svg>
+  </button>
+  <div class="mascot-shadow"></div>
+</div>
+
+<style>
+  .mascot {
+    position: fixed; left: 0; top: 0; z-index: 40;
+    width: 112px; pointer-events: none;
+    will-change: transform;
+    opacity: 0;
+  }
+  .mascot-body {
+    display: block; width: 112px; height: 119px; padding: 0; border: 0; background: none;
+    pointer-events: auto; cursor: pointer;
+    filter: drop-shadow(0 14px 18px rgb(0 0 0 / .45)) drop-shadow(0 0 24px rgb(196 240 58 / .18));
+    transform-origin: 50% 90%;
+  }
+  .mascot-shadow {
+    width: 70px; height: 12px; margin: 2px auto 0; border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(0 0 0 / .55), transparent);
+  }
+  .mascot-bubble {
+    position: absolute; bottom: calc(100% - 6px); right: 70%;
+    width: max-content; max-width: 220px;
+    padding: .65rem .9rem; border-radius: 1.1rem 1.1rem .3rem 1.1rem;
+    background: linear-gradient(160deg, #fbfff0, #e9f7c0);
+    color: #16161f; font-weight: 700; font-size: .82rem; line-height: 1.3;
+    box-shadow: inset 1px 2px 2px rgb(255 255 255 / .9), inset -2px -3px 6px rgb(100 130 20 / .25), 0 10px 24px rgb(0 0 0 / .4);
+    opacity: 0; transform: translateY(8px) scale(.85); transform-origin: 100% 100%;
+    transition: opacity .25s, transform .35s cubic-bezier(.3,1.6,.5,1);
+    pointer-events: none;
+  }
+  .mascot.flip .mascot-bubble { right: auto; left: 30%; border-radius: 1.1rem 1.1rem 1.1rem .3rem; transform-origin: 0 100%; }
+  .mascot.talking .mascot-bubble { opacity: 1; transform: none; }
+
+  /* moods */
+  .eyes, .mouth { display: none; }
+  .mascot[data-mood="happy"] .eyes-open, .mascot[data-mood="happy"] .m-smile,
+  .mascot[data-mood="wave"] .eyes-happy, .mascot[data-mood="wave"] .m-grin,
+  .mascot[data-mood="excited"] .eyes-open, .mascot[data-mood="excited"] .m-grin,
+  .mascot[data-mood="love"] .eyes-heart, .mascot[data-mood="love"] .m-smile,
+  .mascot[data-mood="think"] .eyes-think, .mascot[data-mood="think"] .m-flat,
+  .mascot[data-mood="wow"] .eyes-open, .mascot[data-mood="wow"] .m-o { display: inline; }
+
+  .m-arm { transform-box: fill-box; transform-origin: 50% 20%; }
+  .mascot[data-mood="wave"] .m-arm-r { animation: wave .5s ease-in-out infinite alternate; }
+  .mascot[data-mood="excited"] .m-arm { animation: flap .25s ease-in-out infinite alternate; }
+  .m-sprout { transform-box: fill-box; transform-origin: 50% 100%; animation: sway 3s ease-in-out infinite; }
+  .lid { transition: height .08s; }
+  .mascot.blink .lid { height: 32px; }
+
+  @keyframes wave { from { transform: rotate(-20deg) translateY(-14px) } to { transform: rotate(35deg) translateY(-18px) } }
+  @keyframes flap { from { transform: rotate(-15deg) } to { transform: rotate(15deg) } }
+  @keyframes sway { 0%,100% { transform: rotate(-6deg) } 50% { transform: rotate(6deg) } }
+
+  @media (max-width: 767px) {
+    .mascot { width: 76px; }
+    .mascot-body { width: 76px; height: 81px; }
+    .mascot-shadow { width: 46px; }
+    .mascot-bubble { font-size: .75rem; max-width: 170px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .m-arm, .m-sprout { animation: none !important; }
+  }
+</style>

@@ -1,0 +1,24 @@
+---
+import Icon from "./Icon.astro";
+import SectionHead from "./SectionHead.astro";
+import { faqs } from "../data/site";
+const mascot = JSON.stringify({ x: 0.08, y: 0.4, mood: "think", say: "Got questions? I've got answers 🤔" });
+---
+<section id="faq" data-mascot={mascot} class="mx-auto grid max-w-6xl gap-12 px-5 py-28 lg:grid-cols-[1fr_1.4fr]">
+  <SectionHead eyebrow="FAQ" title="Before we <span class='text-gradient'>start</span>." text="The questions clients usually ask on our first call." />
+  <div class="space-y-4">
+    {faqs.map((f) => (
+      <div class="clay overflow-hidden !rounded-[1.5rem]" data-reveal>
+        <button data-faq aria-expanded="false" class="group flex w-full items-center justify-between gap-4 px-6 py-5 text-left font-bold">
+          {f.q}
+          <span class="clay-sm grid h-9 w-9 shrink-0 place-items-center !rounded-full transition duration-300 group-aria-expanded:rotate-45 group-aria-expanded:text-lime">
+            <Icon name="plus" size={18} />
+          </span>
+        </button>
+        <div class="h-0 overflow-hidden">
+          <p class="px-6 pb-6 leading-relaxed text-fog">{f.a}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>

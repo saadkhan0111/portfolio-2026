@@ -1,0 +1,39 @@
+---
+// A real screenshot inside a browser window (landscape) or a phone (portrait).
+import { Image, getImage } from "astro:assets";
+import type { Shot } from "../data/shots";
+
+interface Props {
+  shot: Shot;
+  url?: string;
+  widths?: number[];
+  sizes?: string;
+  eager?: boolean;
+  zoom?: boolean; // clicking opens the lightbox
+  class?: string;
+}
+const { shot, url, widths = [640, 960, 1440], sizes = "(min-width: 1024px) 560px, 92vw", eager = false, zoom = false, class: cls = "" } = Astro.props;
+const Tag = zoom ? "button" : "div";
+const big = zoom ? (await getImage({ src: shot.src, width: Math.min(shot.src.width, 1920), format: "webp" })).src : undefined;
+---
+{shot.portrait ? (
+  <Tag type={zoom ? "button" : undefined} data-zoom={big} data-zoom-alt={shot.alt}
+       class:list={["shot-phone group mx-auto block w-full max-w-[260px] rounded-[2rem] border border-white/10 bg-[#0d0d14] p-2 shadow-[0_30px_60px_-20px_rgb(0_0_0/.7)]", zoom && "cursor-zoom-in", cls]}>
+    <Image src={shot.src} alt={shot.alt} widths={[260, 520]} sizes="260px" loading={eager ? "eager" : "lazy"}
+           class="block h-auto w-full rounded-[1.6rem] transition duration-500 group-hover:scale-[1.015]" />
+  </Tag>
+) : (
+  <Tag type={zoom ? "button" : undefined} data-zoom={big} data-zoom-alt={shot.alt}
+       class:list={["shot-browser group block w-full overflow-hidden rounded-2xl border border-white/10 bg-[#0d0d14] text-left shadow-[0_30px_60px_-20px_rgb(0_0_0/.7)]", zoom && "cursor-zoom-in", cls]}>
+    <span class="flex items-center gap-2 border-b border-white/5 px-3.5 py-2.5">
+      <span class="h-2.5 w-2.5 rounded-full bg-[#ff5f57]"></span>
+      <span class="h-2.5 w-2.5 rounded-full bg-[#febc2e]"></span>
+      <span class="h-2.5 w-2.5 rounded-full bg-[#28c840]"></span>
+      {url && <span class="ml-3 truncate rounded-md bg-white/5 px-3 py-0.5 text-[11px] font-medium text-fog">{url}</span>}
+    </span>
+    <span class="block overflow-hidden">
+      <Image src={shot.src} alt={shot.alt} widths={widths} sizes={sizes} loading={eager ? "eager" : "lazy"}
+             class="block h-auto w-full transition duration-500 group-hover:scale-[1.015]" />
+    </span>
+  </Tag>
+)}

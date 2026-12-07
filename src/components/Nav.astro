@@ -1,0 +1,50 @@
+---
+import Icon from "./Icon.astro";
+import { profile } from "../data/site";
+// On sub-pages, section links point back to the home page.
+const base = Astro.url.pathname === "/" ? "" : "/";
+const links = [
+  { href: `${base}#work`, label: "Work" },
+  { href: `${base}#services`, label: "Services" },
+  { href: `${base}#about`, label: "About" },
+  { href: `${base}#testimonials`, label: "Reviews" },
+  { href: `${base}#contact`, label: "Contact" },
+];
+---
+<header class="fixed inset-x-0 top-0 z-50 px-4 pt-4">
+  <nav id="nav" class="mx-auto flex max-w-6xl items-center justify-between rounded-full px-3 py-2.5 transition-all duration-300 md:px-4">
+    <a href={base ? "/" : "#top"} class="flex items-center gap-3" aria-label="Home">
+      <span class="clay-lime grid h-10 w-10 place-items-center rounded-full font-display text-sm font-extrabold">SA</span>
+      <span class="font-display text-lg font-bold">{profile.name}</span>
+    </a>
+    <ul class="hidden items-center gap-1 md:flex">
+      {links.map((l) => (
+        <li><a href={l.href} class="rounded-full px-4 py-2 text-sm font-semibold text-fog transition hover:bg-white/5 hover:text-snow">{l.label}</a></li>
+      ))}
+    </ul>
+    <div class="flex items-center gap-2">
+      <a href={profile.calendly} target="_blank" rel="noopener" class="btn clay-lime hidden !px-5 !py-2.5 text-sm sm:inline-flex">
+        Hire me <Icon name="arrowUpRight" size={16} />
+      </a>
+      <button id="menu-btn" class="btn-ghost grid h-10 w-10 place-items-center rounded-full md:hidden" aria-label="Open menu">
+        <Icon name="menu" />
+      </button>
+    </div>
+  </nav>
+  <div id="mobile-menu" class="clay mx-auto mt-3 hidden max-w-6xl p-3 md:hidden">
+    {links.map((l) => (
+      <a href={l.href} class="block rounded-2xl px-4 py-3 font-semibold text-snow hover:bg-white/5">{l.label}</a>
+    ))}
+    <a href={profile.calendly} target="_blank" rel="noopener" class="btn clay-lime mt-2 w-full justify-center">Book a call</a>
+  </div>
+</header>
+
+<style is:global>
+  #nav.nav-scrolled {
+    background: rgb(20 20 30 / 0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgb(255 255 255 / 0.06);
+    box-shadow: inset 1px 1px 2px rgb(255 255 255 / .06), 0 12px 30px rgb(0 0 0 / .4);
+  }
+</style>

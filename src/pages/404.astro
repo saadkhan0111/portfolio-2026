@@ -1,0 +1,19 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Nav from "../components/Nav.astro";
+import Mascot from "../components/Mascot.astro";
+import Icon from "../components/Icon.astro";
+const m = JSON.stringify({ x: 0.9, y: 0.6, mood: "wow", say: "Uh-oh… this page wandered off 🙈" });
+---
+<Layout title="Page not found — Saad Aslam">
+  <Nav />
+  <main>
+    <section id="top" data-mascot={m} class="mx-auto flex min-h-[80vh] max-w-3xl flex-col items-center justify-center px-5 pt-28 text-center">
+      <p class="font-display text-[clamp(6rem,20vw,11rem)] font-extrabold leading-none text-gradient">404</p>
+      <h1 class="mt-4 text-3xl font-extrabold md:text-4xl">This page doesn't exist.</h1>
+      <p class="mt-4 text-lg text-fog">It may have moved, or the link might be mistyped.</p>
+      <a href="/" class="btn clay-lime mt-9"><Icon name="arrow" size={18} class="rotate-180" /> Back home</a>
+    </section>
+  </main>
+  <Mascot />
+</Layout>
