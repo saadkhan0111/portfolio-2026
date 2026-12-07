@@ -8,10 +8,11 @@ const {
   description = "Senior Full-Stack & AI Engineer building AI agents, RAG pipelines, ERP automations and production web apps with React, Node.js and Python.",
 } = Astro.props;
 
-// Absolute URLs use SITE_URL (astro.config.mjs) once the domain is set.
-const origin = Astro.site ?? Astro.url;
-const ogImage = new URL("/og.png", origin).href;
-const canonical = new URL(Astro.url.pathname, origin).href;
+// Absolute URLs use SITE_URL (astro.config.mjs) once the domain is set. Without it, skip
+// canonical/og:url (never point them at localhost) and use a root-relative share image.
+const site = Astro.site;
+const ogImage = site ? new URL("/og.png", site).href : "/og.png";
+const canonical = site ? new URL(Astro.url.pathname, site).href : undefined;
 const personLd = {
   "@context": "https://schema.org",
   "@type": "Person",
@@ -36,13 +37,13 @@ const personLd = {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={canonical} />
+    {canonical && <meta property="og:url" content={canonical} />}
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={ogImage} />
-    <link rel="canonical" href={canonical} />
+    {canonical && <link rel="canonical" href={canonical} />}
     {Astro.site && <link rel="sitemap" href="/sitemap-index.xml" />}
     <script type="application/ld+json" set:html={JSON.stringify(personLd)} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
